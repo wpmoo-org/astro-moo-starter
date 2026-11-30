@@ -55,9 +55,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sdk-artifacts"
           npm pack "$GITHUB_WORKSPACE/sdk-source/packages/astro" \
             --ignore-scripts --pack-destination "$RUNNER_TEMP/sdk-artifacts"
-          printf '%s  %s\n' \
-            'bc20e4ed406d5b3cf361f4c7776ff39eb25db561c5f962955f0df7c0ba04eadc' \
-            "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz" | sha256sum --check
+          archive="$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz"
+          tar_sha256=$(gzip -dc "$archive" | sha256sum | cut -d ' ' -f 1)
+          echo "Uncompressed SDK tar SHA-256: $tar_sha256"
+          test "$tar_sha256" = 'f6f85aae448bdfc295dd132f1ee1e7e949e5c093a3c3ffe443a29c22663d4708'
 
       - name: Install with verified SDK archive
         run: |

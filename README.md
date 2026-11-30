@@ -48,13 +48,14 @@ Run `npm test`, `npm run check` and `npm run build` after installing the
 matching SDK. CI runs these checks on pull requests into `main`, pushes to
 `dev`/`main` and manual dispatches, using Node.js 22.23.2.
 
-Until the SDK is published, CI packs the SDK from immutable source commit
-`7808516c8e46d17d6625ac946ecb873437560ab9` and verifies archive SHA-256
-`285c44a2b7f387b19a0b58e2d6a9a581eb826e638cfc2fa40dad479533b3be9e`
-before installation. A source or archive mismatch fails verification. The
-portable manifest keeps its ordinary SDK version; no local path or generated
-lockfile is committed. SDK intake updates must deliberately refresh both
-the source commit and archive hash after validation.
+Until the SDK is published, CI packs `@wpmoo/astro` 0.1.1 from commit
+`94ff0c39a80ca2d02316f7979bbc2345c827ab7f`. It decompresses the archive
+and checks the SHA-256 of the tar stream against
+`f6f85aae448bdfc295dd132f1ee1e7e949e5c093a3c3ffe443a29c22663d4708`
+before installing the original `.tgz`. This lets runners use different gzip
+encoders for the same tar bytes. The portable manifest keeps its ordinary SDK
+version. Local archive paths and generated lockfiles stay in the prepared copy.
+When updating the SDK, verify the new source commit and tar digest together.
 
 ## License
 
