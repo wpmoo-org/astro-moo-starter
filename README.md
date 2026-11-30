@@ -51,11 +51,14 @@ matching SDK. CI runs these checks on pull requests into `main`, pushes to
 Until the SDK is published, CI packs `@wpmoo/astro` 0.1.1 from commit
 `94ff0c39a80ca2d02316f7979bbc2345c827ab7f`. It decompresses the archive
 and checks the SHA-256 of the tar stream against
-`f6f85aae448bdfc295dd132f1ee1e7e949e5c093a3c3ffe443a29c22663d4708`
+`cdec29ff3d83276b91330c2852b05f2dc8bc9f0505b9151bb6ded6baae7790a2`
 before installing the original `.tgz`. This lets runners use different gzip
 encoders for the same tar bytes. The portable manifest keeps its ordinary SDK
 version. Local archive paths and generated lockfiles stay in the prepared copy.
-When updating the SDK, verify the new source commit and tar digest together.
+When updating the SDK, pack a fresh checkout of the new commit made with
+`umask 022`. The tar headers include file permissions. For 0.1.1, run
+`gzip -dc wpmoo-astro-0.1.1.tgz | sha256sum`. Update the digest alongside
+the commit pin.
 
 ## License
 
