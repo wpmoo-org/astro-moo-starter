@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wpmoo-org/ui-astro
-          ref: 7808516c8e46d17d6625ac946ecb873437560ab9
+          ref: 94ff0c39a80ca2d02316f7979bbc2345c827ab7f
           path: sdk-source
           persist-credentials: false
 
@@ -56,13 +56,13 @@ jobs:
           npm pack "$GITHUB_WORKSPACE/sdk-source/packages/astro" \
             --ignore-scripts --pack-destination "$RUNNER_TEMP/sdk-artifacts"
           printf '%s  %s\n' \
-            '285c44a2b7f387b19a0b58e2d6a9a581eb826e638cfc2fa40dad479533b3be9e' \
-            "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.0.tgz" | sha256sum --check
+            'bc20e4ed406d5b3cf361f4c7776ff39eb25db561c5f962955f0df7c0ba04eadc' \
+            "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz" | sha256sum --check
 
       - name: Install with verified SDK archive
         run: |
           npm install --no-save --package-lock=false --ignore-scripts \
-            --no-audit --no-fund "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.0.tgz"
+            --no-audit --no-fund "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz"
 
       - name: Verify installed host dependencies
         run: npm ls @wpmoo/astro @wpmoo/ui astro @astrojs/mdx typescript --depth=0

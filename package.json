@@ -20,7 +20,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@wpmoo/astro": "0.1.0",
+    "@wpmoo/astro": "0.1.1",
     "astro": "7.3.8",
     "@astrojs/mdx": "8.0.3"
   },
