@@ -40,14 +40,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wpmoo-org/ui-astro
-          ref: 94ff0c39a80ca2d02316f7979bbc2345c827ab7f
+          ref: b7401f8836f56872ec4741924ae7f4c89b8f4cf2
           path: sdk-source
           persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22.23.2"
+          node-version: "22.23.5"
 
       - name: Pack and verify unpublished SDK
         shell: bash
@@ -55,15 +55,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sdk-artifacts"
           npm pack "$GITHUB_WORKSPACE/sdk-source/packages/astro" \
             --ignore-scripts --pack-destination "$RUNNER_TEMP/sdk-artifacts"
-          archive="$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz"
+          archive="$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.2.0.tgz"
           tar_sha256=$(gzip -dc "$archive" | sha256sum | cut -d ' ' -f 1)
           echo "Uncompressed SDK tar SHA-256: $tar_sha256"
-          test "$tar_sha256" = 'cdec29ff3d83276b91330c2852b05f2dc8bc9f0505b9151bb6ded6baae7790a2'
+          test "$tar_sha256" = '0fc3448cdf39896840fcc23d924241df691c9c2508b24ec86d779108f17c324d'
 
       - name: Install with verified SDK archive
         run: |
           npm install --no-save --package-lock=false --ignore-scripts \
-            --no-audit --no-fund "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.1.1.tgz"
+            --no-audit --no-fund "$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.2.0.tgz"
 
       - name: Verify installed host dependencies
         run: npm ls @wpmoo/astro @wpmoo/ui astro @astrojs/mdx typescript --depth=0

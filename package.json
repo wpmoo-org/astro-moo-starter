@@ -10,7 +10,7 @@
     "url": "https://github.com/wpmoo-org/astro-moo-starter.git"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -20,8 +20,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@wpmoo/astro": "0.1.1",
-    "astro": "7.3.8",
+    "@wpmoo/astro": "0.2.0",
+    "astro": "7.4.7",
     "@astrojs/mdx": "8.0.3"
   },
   "devDependencies": {
