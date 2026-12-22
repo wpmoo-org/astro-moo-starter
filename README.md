@@ -48,16 +48,16 @@ Run `npm test`, `npm run check` and `npm run build` after installing the
 matching SDK. CI runs these checks on pull requests into `main`, pushes to
 `dev`/`main` and manual dispatches, using Node.js 22.23.5.
 
-Until the SDK is published, CI packs `@wpmoo/astro` 0.3.0 from commit
-`e82a6af869ae53c2531a5a69862d531532a9c611`. It decompresses the archive
+Until the SDK is published, CI packs `@wpmoo/astro` 0.4.0 from commit
+`ced5104cd04232c5417332bb95eeab2d937ed99b`. It decompresses the archive
 and checks the SHA-256 of the tar stream against
-`1de4b4788407357e8e047da41a6cfbdad8e0db1891e0391d6c0c001e7d615e9b`
+`5739e3e6a713e818dacc1ebbf2c5012171345d10eb1ebecf8b46303b511c937c`
 before installing the original `.tgz`. This lets runners use different gzip
 encoders for the same tar bytes. The portable manifest keeps its ordinary SDK
 version. Local archive paths and generated lockfiles stay in the prepared copy.
 When updating the SDK, pack a fresh checkout of the new commit made with
-`umask 022`. The tar headers include file permissions. For 0.3.0, run
-`gzip -dc wpmoo-astro-0.3.0.tgz | sha256sum`. Update the digest alongside
+`umask 022`. The tar headers include file permissions. For 0.4.0, run
+`gzip -dc wpmoo-astro-0.4.0.tgz | sha256sum`. Update the digest alongside
 the commit pin.
 
 ## License
