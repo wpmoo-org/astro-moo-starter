@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wpmoo-org/ui-astro
-          ref: ced5104cd04232c5417332bb95eeab2d937ed99b
+          ref: 22a96c24a6c2ace57bef68bb6c4baaba433dbc93
           path: sdk-source
           persist-credentials: false
 
@@ -58,7 +58,7 @@ jobs:
           archive="$RUNNER_TEMP/sdk-artifacts/wpmoo-astro-0.4.0.tgz"
           tar_sha256=$(gzip -dc "$archive" | sha256sum | cut -d ' ' -f 1)
           echo "Uncompressed SDK tar SHA-256: $tar_sha256"
-          test "$tar_sha256" = '5739e3e6a713e818dacc1ebbf2c5012171345d10eb1ebecf8b46303b511c937c'
+          test "$tar_sha256" = '2b4086a679b4f22254370b8db625ad022b3c186917fb0bbc3fea538484cd9d9c'
 
       - name: Install with verified SDK archive
         run: |

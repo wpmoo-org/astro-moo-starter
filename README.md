@@ -49,9 +49,9 @@ matching SDK. CI runs these checks on pull requests into `main`, pushes to
 `dev`/`main` and manual dispatches, using Node.js 22.23.5.
 
 Until the SDK is published, CI packs `@wpmoo/astro` 0.4.0 from commit
-`ced5104cd04232c5417332bb95eeab2d937ed99b`. It decompresses the archive
+`22a96c24a6c2ace57bef68bb6c4baaba433dbc93`. It decompresses the archive
 and checks the SHA-256 of the tar stream against
-`5739e3e6a713e818dacc1ebbf2c5012171345d10eb1ebecf8b46303b511c937c`
+`2b4086a679b4f22254370b8db625ad022b3c186917fb0bbc3fea538484cd9d9c`
 before installing the original `.tgz`. This lets runners use different gzip
 encoders for the same tar bytes. The portable manifest keeps its ordinary SDK
 version. Local archive paths and generated lockfiles stay in the prepared copy.
